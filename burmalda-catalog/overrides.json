@@ -1,0 +1,218 @@
+{
+  "patrik-kapustochka.mp3": {
+    "id": "patrik",
+    "title": "Патрик",
+    "subtitle": "капусточка",
+    "category": "memes",
+    "emoji": "🥬",
+    "colors": [
+      "#FFB75E",
+      "#ED8F03"
+    ]
+  },
+  "zvuk-fotoapparata.mp3": {
+    "id": "camera",
+    "title": "Фотоаппарат",
+    "category": "effects",
+    "emoji": "📸",
+    "colors": [
+      "#56CCF2",
+      "#2F80ED"
+    ]
+  },
+  "perfect-fart.mp3": {
+    "id": "fart-loud",
+    "title": "Пук",
+    "subtitle": "громкий",
+    "category": "effects",
+    "emoji": "💨",
+    "colors": [
+      "#C6FF6B",
+      "#34C759"
+    ]
+  },
+  "romanceeeeeeeeeeeeee.mp3": {
+    "id": "romance",
+    "title": "Музыка",
+    "subtitle": "романтика",
+    "category": "music",
+    "emoji": "🎵",
+    "colors": [
+      "#C471F5",
+      "#FA71CD"
+    ]
+  },
+  "dry-fart.mp3": {
+    "id": "fart-dry",
+    "title": "Пук",
+    "subtitle": "сухой",
+    "category": "effects",
+    "emoji": "🍃",
+    "colors": [
+      "#F7971E",
+      "#FFD200"
+    ]
+  },
+  "rodilsia-pervyi-chelovek.mp3": {
+    "id": "first-human",
+    "title": "Первый человек",
+    "category": "memes",
+    "emoji": "👶",
+    "colors": [
+      "#FF9966",
+      "#FF5E62"
+    ]
+  },
+  "mellstroy-blat-meme.mp3": {
+    "id": "blat",
+    "title": "Бляять",
+    "category": "mellstroy",
+    "emoji": "🤬",
+    "colors": [
+      "#FF512F",
+      "#DD2476"
+    ]
+  },
+  "mellstroy-obidno-mellstroi-vavfya.mp3": {
+    "id": "obidno",
+    "title": "Обидно",
+    "category": "mellstroy",
+    "emoji": "😔",
+    "colors": [
+      "#5B6CFF",
+      "#8E2DE2"
+    ]
+  },
+  "mellstroy-raduet.mp3": {
+    "id": "raduet",
+    "title": "Радость",
+    "category": "mellstroy",
+    "emoji": "🤩",
+    "colors": [
+      "#FAD961",
+      "#F76B1C"
+    ]
+  },
+  "mellstroy-skolko-na-ui.mp3": {
+    "id": "skolko",
+    "title": "Сколько?",
+    "category": "mellstroy",
+    "emoji": "💸",
+    "colors": [
+      "#00C9FF",
+      "#92FE9D"
+    ]
+  },
+  "mellstroy-ekh-ty-suka.mp3": {
+    "id": "eh-ty-suka",
+    "title": "Эх ты сука",
+    "category": "mellstroy",
+    "emoji": "😤",
+    "colors": [
+      "#FF0844",
+      "#FFB199"
+    ]
+  },
+  "vse-budet-khorosho-i-mellstroi.mp3": {
+    "id": "vse-budet-horosho",
+    "title": "Все будет хорошо",
+    "category": "mellstroy",
+    "emoji": "🌈",
+    "colors": [
+      "#43E97B",
+      "#38F9D7"
+    ]
+  },
+  "baba-chai.mp3": {
+    "id": "baba-chai",
+    "title": "Баба чай",
+    "category": "memes",
+    "emoji": "🫖",
+    "colors": [
+      "#E6A85C",
+      "#C86B85"
+    ]
+  },
+  "mellstroy-ia-pomylsia-khakhakha_2ovFyb8.mp3": {
+    "id": "pomylsya",
+    "title": "Помылся",
+    "category": "mellstroy",
+    "emoji": "🚿",
+    "colors": [
+      "#89F7FE",
+      "#66A6FF"
+    ]
+  },
+  "mellstroi-net_aMbKlHK.mp3": {
+    "id": "net",
+    "title": "Нет",
+    "category": "mellstroy",
+    "emoji": "❌",
+    "colors": [
+      "#8E9EAB",
+      "#5C6B73"
+    ]
+  },
+  "ekh-bl-t_3AlHFuD.mp3": {
+    "id": "eh",
+    "title": "Эх",
+    "category": "mellstroy",
+    "emoji": "😮‍💨",
+    "colors": [
+      "#A18CD1",
+      "#FBC2EB"
+    ]
+  },
+  "pizdu-mne-pocheshi_NEMHvyp.mp3": {
+    "id": "pocheshi",
+    "title": "Почеши",
+    "category": "memes",
+    "emoji": "🫴",
+    "colors": [
+      "#FFD3A5",
+      "#FD6585"
+    ]
+  },
+  "idi-na-kot.mp3": {
+    "id": "idi-na-kot",
+    "title": "Иди нахуй",
+    "subtitle": "на кот",
+    "category": "memes",
+    "emoji": "🐈‍⬛",
+    "colors": [
+      "#F43B47",
+      "#453A94"
+    ]
+  },
+  "griffiny-o-bozhe-moi-da-vsem-nasrat.mp3": {
+    "id": "vsem-nasrat",
+    "title": "Всем насрать",
+    "category": "memes",
+    "emoji": "🤷",
+    "colors": [
+      "#C6FFDD",
+      "#FBD786"
+    ]
+  },
+  "da-nu-nafig.mp3": {
+    "id": "da-nu-nafig",
+    "title": "Да ладно",
+    "category": "memes",
+    "emoji": "🤯",
+    "colors": [
+      "#56CCF2",
+      "#2F80ED"
+    ]
+  },
+  "net-nu-dazhe-zakin-tam-5-millionov-baksov.mp3": {
+    "id": "5-millionov",
+    "title": "Нет закинь",
+    "subtitle": "5 миллионов баксов",
+    "category": "mellstroy",
+    "emoji": "💰",
+    "colors": [
+      "#F7971E",
+      "#FFD200"
+    ]
+  }
+}

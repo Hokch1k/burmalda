@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-16T17:16:46Z",
+  "sounds": [
+    {
+      "id": "baba-chai",
+      "title": "Баба чай",
+      "file": "baba-chai.mp3",
+      "category": "memes",
+      "emoji": "🫖",
+      "colors": [
+        "#E6A85C",
+        "#C86B85"
+      ],
+      "duration": 6.23,
+      "checksum": "5d9984c3a00275e8a95b825bc73ea24c9dbc22c09b7c7f4bf14c38f577ee9c6b"
+    },
+    {
+      "id": "da-nu-nafig",
+      "title": "Да ладно",
+      "file": "da-nu-nafig.mp3",
+      "category": "memes",
+      "emoji": "🤯",
+      "colors": [
+        "#56CCF2",
+        "#2F80ED"
+      ],
+      "duration": 0.69,
+      "checksum": "a50ba9d4bb26ed44c5b1fc776144fb1677c393b7c75a1de0453684fd11229866"
+    },
+    {
+      "id": "fart-dry",
+      "title": "Пук",
+      "subtitle": "сухой",
+      "file": "dry-fart.mp3",
+      "category": "effects",
+      "emoji": "🍃",
+      "colors": [
+        "#F7971E",
+        "#FFD200"
+      ],
+      "duration": 0.31,
+      "checksum": "11c2bbd0505f013f928c21bff7c202b62ac3da5c67db16f8b7a489f653e304c8"
+    },
+    {
+      "id": "eh",
+      "title": "Эх",
+      "file": "ekh-bl-t_3AlHFuD.mp3",
+      "category": "mellstroy",
+      "emoji": "😮‍💨",
+      "colors": [
+        "#A18CD1",
+        "#FBC2EB"
+      ],
+      "duration": 3.58,
+      "checksum": "d53c1ce7d8962d536e70cb2650c1d3c78a0470df44b871c1130631051b725e41"
+    },
+    {
+      "id": "vsem-nasrat",
+      "title": "Всем насрать",
+      "file": "griffiny-o-bozhe-moi-da-vsem-nasrat.mp3",
+      "category": "memes",
+      "emoji": "🤷",
+      "colors": [
+        "#C6FFDD",
+        "#FBD786"
+      ],
+      "duration": 3.68,
+      "checksum": "13bc395867ebf9aeb1d4d713a24359fca65b7643cf509a4a42d070724b04a747"
+    },
+    {
+      "id": "idi-na-kot",
+      "title": "Иди нахуй",
+      "subtitle": "на кот",
+      "file": "idi-na-kot.mp3",
+      "category": "memes",
+      "emoji": "🐈‍⬛",
+      "colors": [
+        "#F43B47",
+        "#453A94"
+      ],
+      "duration": 1.88,
+      "checksum": "41245df9f90099653563a9869cc689ba03f0ddf6546572472b9f465dcfafbce7"
+    },
+    {
+      "id": "net",
+      "title": "Нет",
+      "file": "mellstroi-net_aMbKlHK.mp3",
+      "category": "mellstroy",
+      "emoji": "❌",
+      "colors": [
+        "#8E9EAB",
+        "#5C6B73"
+      ],
+      "duration": 0.65,
+      "checksum": "310845ff04bc6d0f03b4ea4e86d7c1d9fc1251954cd7935c6f3b13b2fb8c54fe"
+    },
+    {
+      "id": "blat",
+      "title": "Бляять",
+      "file": "mellstroy-blat-meme.mp3",
+      "category": "mellstroy",
+      "emoji": "🤬",
+      "colors": [
+        "#FF512F",
+        "#DD2476"
+      ],
+      "duration": 4.25,
+      "checksum": "88bac2f0e80f59468a75304d1569af1ffb0ed5084dfa46e7f94c31a1267f2bec"
+    },
+    {
+      "id": "eh-ty-suka",
+      "title": "Эх ты сука",
+      "file": "mellstroy-ekh-ty-suka.mp3",
+      "category": "mellstroy",
+      "emoji": "😤",
+      "colors": [
+        "#FF0844",
+        "#FFB199"
+      ],
+      "duration": 1.67,
+      "checksum": "48885d91797537bb0ec97d96bedba20377047ba15c64bb2216a4a22be5c2fb5c"
+    },
+    {
+      "id": "pomylsya",
+      "title": "Помылся",
+      "file": "mellstroy-ia-pomylsia-khakhakha_2ovFyb8.mp3",
+      "category": "mellstroy",
+      "emoji": "🚿",
+      "colors": [
+        "#89F7FE",
+        "#66A6FF"
+      ],
+      "duration": 5.74,
+      "checksum": "4952e796d9cdef0e6500680bf14a5c7697917e14ac14f8d13ec98185177b1759"
+    },
+    {
+      "id": "obidno",
+      "title": "Обидно",
+      "file": "mellstroy-obidno-mellstroi-vavfya.mp3",
+      "category": "mellstroy",
+      "emoji": "😔",
+      "colors": [
+        "#5B6CFF",
+        "#8E2DE2"
+      ],
+      "duration": 6.27,
+      "checksum": "188890957794bcb05283a2177218e0476dc2d76c1c73607999bfae2f409ba593"
+    },
+    {
+      "id": "raduet",
+      "title": "Радость",
+      "file": "mellstroy-raduet.mp3",
+      "category": "mellstroy",
+      "emoji": "🤩",
+      "colors": [
+        "#FAD961",
+        "#F76B1C"
+      ],
+      "duration": 9.91,
+      "checksum": "35db5d1bdeadb3db3d2286e161032e4553ff41cb2ec9a309d172ab2f207a6e76"
+    },
+    {
+      "id": "skolko",
+      "title": "Сколько?",
+      "file": "mellstroy-skolko-na-ui.mp3",
+      "category": "mellstroy",
+      "emoji": "💸",
+      "colors": [
+        "#00C9FF",
+        "#92FE9D"
+      ],
+      "duration": 4.46,
+      "checksum": "bf556e893d95bf235fbeb56f5ba10f22ab69190afeb6274962ac34374b8c2383"
+    },
+    {
+      "id": "5-millionov",
+      "title": "Нет закинь",
+      "subtitle": "5 миллионов баксов",
+      "file": "net-nu-dazhe-zakin-tam-5-millionov-baksov.mp3",
+      "category": "mellstroy",
+      "emoji": "💰",
+      "colors": [
+        "#F7971E",
+        "#FFD200"
+      ],
+      "duration": 5.8,
+      "checksum": "9145d0952b0599aefac58cf06e673ce8c28dfbaa14d49243fcba9708b24f575c"
+    },
+    {
+      "id": "patrik",
+      "title": "Патрик",
+      "subtitle": "капусточка",
+      "file": "patrik-kapustochka.mp3",
+      "category": "memes",
+      "emoji": "🥬",
+      "colors": [
+        "#FFB75E",
+        "#ED8F03"
+      ],
+      "duration": 30.13,
+      "checksum": "8544f1ad4eb7828590f9670f5b062cb7efa3fd5dd96c17cf24bfdf0482ca01df"
+    },
+    {
+      "id": "fart-loud",
+      "title": "Пук",
+      "subtitle": "громкий",
+      "file": "perfect-fart.mp3",
+      "category": "effects",
+      "emoji": "💨",
+      "colors": [
+        "#C6FF6B",
+        "#34C759"
+      ],
+      "duration": 0.34,
+      "checksum": "2c94897d0856f51e022643cae3d24d392ddff0c47c7c4e9464d212c9ec791a6e"
+    },
+    {
+      "id": "pocheshi",
+      "title": "Почеши",
+      "file": "pizdu-mne-pocheshi_NEMHvyp.mp3",
+      "category": "memes",
+      "emoji": "🫴",
+      "colors": [
+        "#FFD3A5",
+        "#FD6585"
+      ],
+      "duration": 2.22,
+      "checksum": "42835f9d7e83bcac9cca89068e90d3f34f070581c766fed2fc7ea875756b4faf"
+    },
+    {
+      "id": "first-human",
+      "title": "Первый человек",
+      "file": "rodilsia-pervyi-chelovek.mp3",
+      "category": "memes",
+      "emoji": "👶",
+      "colors": [
+        "#FF9966",
+        "#FF5E62"
+      ],
+      "duration": 12.51,
+      "checksum": "d179eb1871c36eff4f5758e2fc9140f4d77c703f57b4b60217f31c8394e43069"
+    },
+    {
+      "id": "romance",
+      "title": "Музыка",
+      "subtitle": "романтика",
+      "file": "romanceeeeeeeeeeeeee.mp3",
+      "category": "music",
+      "emoji": "🎵",
+      "colors": [
+        "#C471F5",
+        "#FA71CD"
+      ],
+      "duration": 5.81,
+      "checksum": "9c73d5f157df3caf5bf9ab92db24d52cc9d0e8bee9e3eece9081294af85ae102"
+    },
+    {
+      "id": "vse-budet-horosho",
+      "title": "Все будет хорошо",
+      "file": "vse-budet-khorosho-i-mellstroi.mp3",
+      "category": "mellstroy",
+      "emoji": "🌈",
+      "colors": [
+        "#43E97B",
+        "#38F9D7"
+      ],
+      "duration": 1.42,
+      "checksum": "d4144cd942844620ddf37ab368d2ae72ff2f7f3b2de6b9d36bce1396ca935f5d"
+    },
+    {
+      "id": "camera",
+      "title": "Фотоаппарат",
+      "file": "zvuk-fotoapparata.mp3",
+      "category": "effects",
+      "emoji": "📸",
+      "colors": [
+        "#56CCF2",
+        "#2F80ED"
+      ],
+      "duration": 0.7,
+      "checksum": "836f5e0cc45cdfb1f01f31feb3aadf5e834ac15dec44ab2dd9004ebcd7d7da8c"
+    }
+  ]
+}
