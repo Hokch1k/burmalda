@@ -2,6 +2,9 @@
 
 Нативное приложение на **SwiftUI** (iOS 16+): 21 звук уже внутри, красивый анимированный фон, стеклянные карточки, поиск, категории, избранное, рулетка случайного звука и мини-плеер. Интернет нужен только для обновления каталога — все уже загруженные звуки работают офлайн.
 
+- Приложение и сборки: **https://github.com/Hokch1k/burmalda**
+- Обновляемый каталог звуков: **https://github.com/Hokch1k/burmalda-sounds**
+
 ## Что внутри
 
 - **21 встроенный звук** (Патрик, Фотоаппарат, Пук, Музыка, Первый человек, Меллстрой и другие) — играют сразу после установки, без сети.
@@ -16,10 +19,12 @@
 
 GitHub Actions собирает **unsigned IPA**. Его можно установить через SideStore, Feather или AltStore — они подписывают приложение бесплатным Apple ID.
 
-1. Открой вкладку **Actions** в репозитории → workflow **Build Burmalda (unsigned IPA)**.
+1. Открой вкладку **Actions**: https://github.com/Hokch1k/burmalda/actions (workflow **Build Burmalda (unsigned IPA)**).
 2. Дождись зелёной сборки (запускается автоматически при пуше в `main`, либо вручную через **Run workflow**).
 3. Скачай артефакт **Burmalda-unsigned-ipa** и распакуй `Burmalda-unsigned.ipa`.
 4. Установи IPA через SideStore / Feather / AltStore.
+
+Готовая сборка также лежит локально в `burmalda-ios/dist/Burmalda-unsigned.ipa`.
 
 Bundle ID: `com.hokch1k.burmalda`, версия `1.0`.
 
@@ -39,7 +44,7 @@ https://cdn.jsdelivr.net/gh/Hokch1k/burmalda-sounds@main/catalog.json
 Скрипт сам пересчитает длительность, SHA-256, придумает `id`, обновит `version` и `updatedAt`.
 
 ```bash
-# один раз
+# клонируем репозиторий с каталогом
 git clone https://github.com/Hokch1k/burmalda-sounds.git
 cd burmalda-sounds
 pip install -r requirements.txt   # необязательно: скрипт использует только стандартную библиотеку
@@ -156,7 +161,10 @@ burmalda-ios/
 │       ├── Catalog/catalog.json      # встроенный каталог
 │       ├── Fonts/                    # Unbounded + Manrope (OFL)
 │       └── Assets.xcassets/          # иконка, шум, цвета
-└── .github/workflows/build-burmalda.yml # сборка unsigned IPA
+├── dist/Burmalda-unsigned.ipa        # готовая сборка (не коммитится)
+└── README.md
+
+.github/workflows/build-burmalda.yml  # сборка unsigned IPA (macos-latest)
 
 burmalda-catalog/                     # содержимое репозитория burmalda-sounds
 ├── catalog.json

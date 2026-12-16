@@ -110,11 +110,15 @@ final class SoundStore: ObservableObject {
     }
 
     func localURL(for sound: SoundItem) -> URL? {
+        let expected = normalizedChecksum(sound.checksum)
         let cached = cachedSoundsDirectory.appendingPathComponent(sound.file, isDirectory: false)
-        if fileManager.fileExists(atPath: cached.path) {
+        if fileManager.fileExists(atPath: cached.path), isValid(cached, expected: expected) {
             return cached
         }
-        return bundledURL(for: sound)
+        if let bundled = bundledURL(for: sound), isValid(bundled, expected: expected) {
+            return bundled
+        }
+        return nil
     }
 
     func isFavorite(_ id: String) -> Bool {
@@ -342,23 +346,18 @@ final class SoundStore: ObservableObject {
         let cached = cachedSoundsDirectory.appendingPathComponent(sound.file, isDirectory: false)
 
         if fileManager.fileExists(atPath: cached.path) {
-            if let expected = expected {
-                if sha256(of: cached) == expected {
-                    return cached
-                }
-            } else {
+            if isValid(cached, expected: expected) {
                 return cached
+            }
+            if let bundled = bundledURL(for: sound), isValid(bundled, expected: expected) {
+                // Битый кэш убираем, чтобы приложение снова играло встроенную версию.
+                try? fileManager.removeItem(at: cached)
+                return bundled
             }
         }
 
-        if let bundled = bundledURL(for: sound) {
-            if let expected = expected {
-                if sha256(of: bundled) == expected {
-                    return bundled
-                }
-            } else {
-                return bundled
-            }
+        if let bundled = bundledURL(for: sound), isValid(bundled, expected: expected) {
+            return bundled
         }
 
         let base = catalogURL.deletingLastPathComponent()
@@ -383,14 +382,12 @@ final class SoundStore: ObservableObject {
         let expected = normalizedChecksum(sound.checksum)
         let cached = cachedSoundsDirectory.appendingPathComponent(sound.file, isDirectory: false)
 
-        if fileManager.fileExists(atPath: cached.path) {
-            guard let expected = expected else { return false }
-            return sha256(of: cached) != expected
+        if fileManager.fileExists(atPath: cached.path), isValid(cached, expected: expected) {
+            return false
         }
 
-        if let bundled = bundledURL(for: sound) {
-            guard let expected = expected else { return false }
-            return sha256(of: bundled) != expected
+        if let bundled = bundledURL(for: sound), isValid(bundled, expected: expected) {
+            return false
         }
 
         return true
@@ -419,6 +416,11 @@ final class SoundStore: ObservableObject {
         guard let value = checksum else { return nil }
         let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         return trimmed.isEmpty ? nil : trimmed
+    }
+
+    private func isValid(_ url: URL, expected: String?) -> Bool {
+        guard let expected = expected else { return true }
+        return sha256(of: url) == expected
     }
 
     private func sha256(of url: URL) -> String? {
