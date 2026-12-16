@@ -2,8 +2,10 @@ import Foundation
 import SwiftUI
 
 /// Живой фон приложения: медленно дышащие цветные пятна на глубоком тёмном градиенте.
+/// Цвета берутся из активной темы оформления.
 struct AuroraBackgroundView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.appTheme) private var theme
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 20.0, paused: reduceMotion)) { timeline in
@@ -23,7 +25,7 @@ struct AuroraBackgroundView: View {
                         in: &layer,
                         center: pinkCenter,
                         radius: size.width * 0.74,
-                        color: Theme.pink
+                        color: theme.pink
                     )
 
                     let orangeCenter = CGPoint(
@@ -34,7 +36,7 @@ struct AuroraBackgroundView: View {
                         in: &layer,
                         center: orangeCenter,
                         radius: size.width * 0.70,
-                        color: Theme.orange
+                        color: theme.orange
                     )
 
                     let violetCenter = CGPoint(
@@ -45,7 +47,7 @@ struct AuroraBackgroundView: View {
                         in: &layer,
                         center: violetCenter,
                         radius: size.width * 0.86,
-                        color: Theme.violet
+                        color: theme.violet
                     )
 
                     let cyanCenter = CGPoint(
@@ -56,7 +58,7 @@ struct AuroraBackgroundView: View {
                         in: &layer,
                         center: cyanCenter,
                         radius: size.width * 0.52,
-                        color: Theme.cyan.opacity(0.55)
+                        color: theme.cyan.opacity(0.55)
                     )
                 }
 
@@ -83,9 +85,9 @@ struct AuroraBackgroundView: View {
     private func drawBase(_ context: inout GraphicsContext, size: CGSize) {
         let rect = CGRect(origin: .zero, size: size)
         let gradient = Gradient(colors: [
-            Color(hex: "#171026"),
-            Theme.ink,
-            Color(hex: "#06040A")
+            theme.backgroundTop,
+            theme.backgroundMid,
+            theme.backgroundBottom
         ])
 
         context.fill(

@@ -2,6 +2,9 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var store: SoundStore
+    @EnvironmentObject private var player: SoundPlayer
+    @EnvironmentObject private var themeManager: ThemeManager
+    @Environment(\.appTheme) private var theme
     @Environment(\.dismiss) private var dismiss
 
     @State private var showResetConfirm = false
@@ -24,11 +27,11 @@ struct SettingsView: View {
     private var statusColor: Color {
         switch store.syncPhase {
         case .syncing, .failed:
-            return Theme.orange
+            return theme.warning
         case .offline:
             return Theme.muted
         case .success, .idle:
-            return Theme.lime
+            return theme.accent
         }
     }
 
@@ -52,9 +55,14 @@ struct SettingsView: View {
                     identityBlock
                         .padding(.top, 4)
 
+                    appearanceCard
+                        .padding(.top, 4)
+
                     updatesCard
 
                     autoUpdateCard
+
+                    playbackCard
 
                     syncButton
 
@@ -103,7 +111,7 @@ struct SettingsView: View {
 
             Spacer(minLength: 8)
 
-            Text("v1.0")
+            Text("v1.1")
                 .font(Theme.bold(11))
                 .foregroundStyle(Theme.muted)
                 .padding(.horizontal, 10)
@@ -115,26 +123,13 @@ struct SettingsView: View {
 
     private var identityBlock: some View {
         HStack(spacing: 14) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 21, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            colors: [Theme.lime, Color(hex: "#FFD35A"), Theme.orange],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
-
-                RoundedRectangle(cornerRadius: 21, style: .continuous)
-                    .stroke(Color.white.opacity(0.3), lineWidth: 1)
-
-                Text("B")
-                    .font(Theme.displayBold(31))
-                    .foregroundStyle(Theme.ink)
-                    .offset(y: -1)
-            }
-            .frame(width: 64, height: 64)
-            .shadow(color: Theme.lime.opacity(0.24), radius: 18, y: 8)
+            Image("BrandLogo")
+                .resizable()
+                .interpolation(.high)
+                .scaledToFit()
+                .frame(width: 70, height: 70)
+                .shadow(color: theme.accent.opacity(0.24), radius: 18, y: 8)
+                .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 4) {
                 Text("Burmalda")
@@ -151,6 +146,135 @@ struct SettingsView: View {
         }
     }
 
+    // MARK: - Оформление
+
+    private var appearanceCard: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 12) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(theme.accent.opacity(0.13))
+
+                    Image(systemName: "paintpalette.fill")
+                        .font(.system(size: 15, weight: .bold))
+                        .foregroundStyle(theme.accent)
+                }
+                .frame(width: 40, height: 40)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Тема оформления")
+                        .font(Theme.extraBold(16))
+                        .foregroundStyle(Theme.cream)
+
+                    Text("Фон, акценты и плеер меняют настроение")
+                        .font(Theme.medium(11.5))
+                        .foregroundStyle(Theme.muted)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Spacer(minLength: 4)
+
+                Text(theme.title)
+                    .font(Theme.bold(10.5))
+                    .foregroundStyle(theme.accent)
+                    .lineLimit(1)
+                    .padding(.horizontal, 10)
+                    .frame(height: 26)
+                    .background(Capsule().fill(theme.accent.opacity(0.12)))
+                    .overlay(Capsule().stroke(theme.accent.opacity(0.24), lineWidth: 1))
+            }
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 11) {
+                    ForEach(AppTheme.allCases) { item in
+                        themeSwatch(item, isSelected: item == themeManager.selected)
+                    }
+                }
+                .padding(.vertical, 2)
+                .padding(.trailing, 4)
+            }
+        }
+        .padding(18)
+        .background(cardBackground(cornerRadius: 28))
+        .overlay(cardBorder(cornerRadius: 28))
+    }
+
+    private func themeSwatch(_ item: AppTheme, isSelected: Bool) -> some View {
+        Button {
+            guard item != themeManager.selected else { return }
+            UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.85)) {
+                themeManager.select(item)
+            }
+        } label: {
+            VStack(spacing: 7) {
+                ZStack {
+                    LinearGradient(
+                        colors: [item.backgroundTop, item.backgroundMid, item.backgroundBottom],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+
+                    Circle()
+                        .fill(item.pink.opacity(0.82))
+                        .frame(width: 54, height: 54)
+                        .blur(radius: 13)
+                        .offset(x: 22, y: -24)
+
+                    Circle()
+                        .fill(item.violet.opacity(0.9))
+                        .frame(width: 58, height: 58)
+                        .blur(radius: 15)
+                        .offset(x: -22, y: 26)
+
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(
+                            LinearGradient(
+                                colors: item.previewGradient,
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .frame(width: 38, height: 38)
+                        .overlay(
+                            Text("B")
+                                .font(Theme.displayBold(18))
+                                .foregroundStyle(Theme.ink)
+                                .offset(y: -1)
+                        )
+                        .rotationEffect(.degrees(-6))
+                        .shadow(color: .black.opacity(0.28), radius: 8, y: 4)
+
+                    if isSelected {
+                        Image(systemName: "checkmark.circle.fill")
+                            .font(.system(size: 19, weight: .bold))
+                            .foregroundStyle(Theme.ink, item.accent)
+                            .offset(x: 25, y: 25)
+                    }
+                }
+                .frame(width: 86, height: 96)
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .stroke(
+                            isSelected ? item.accent : Color.white.opacity(0.10),
+                            lineWidth: isSelected ? 2.2 : 1
+                        )
+                )
+                .shadow(color: isSelected ? item.accent.opacity(0.26) : .clear, radius: 12, y: 5)
+
+                Text(item.title)
+                    .font(Theme.semibold(11))
+                    .foregroundStyle(isSelected ? Theme.cream : Theme.muted)
+                    .lineLimit(1)
+            }
+        }
+        .buttonStyle(SpringPressStyle(scale: 0.94))
+        .accessibilityLabel("Тема \(item.title)")
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
     // MARK: - Обновления
 
     private var updatesCard: some View {
@@ -158,11 +282,11 @@ struct SettingsView: View {
             HStack(spacing: 12) {
                 ZStack {
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(Theme.lime.opacity(0.13))
+                        .fill(theme.accent.opacity(0.13))
 
                     Image(systemName: "arrow.triangle.2.circlepath")
                         .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(Theme.lime)
+                        .foregroundStyle(theme.accent)
                 }
                 .frame(width: 40, height: 40)
 
@@ -208,7 +332,7 @@ struct SettingsView: View {
                 infoRow(
                     title: "Офлайн-режим",
                     value: store.isOnline ? "Включён" : "Активен",
-                    valueColor: store.isOnline ? Theme.lime : Theme.orange
+                    valueColor: store.isOnline ? theme.accent : theme.warning
                 )
             }
         }
@@ -237,7 +361,7 @@ struct SettingsView: View {
         HStack(spacing: 13) {
             ZStack {
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
-                    .fill(Theme.violet.opacity(0.18))
+                    .fill(theme.violet.opacity(0.18))
 
                 Image(systemName: "bolt.fill")
                     .font(.system(size: 14, weight: .bold))
@@ -261,8 +385,44 @@ struct SettingsView: View {
 
             Toggle("", isOn: $store.autoUpdate)
                 .labelsHidden()
-                .tint(Theme.lime)
+                .tint(theme.accent)
                 .accessibilityLabel("Автообновление звуков")
+        }
+        .padding(16)
+        .background(cardBackground(cornerRadius: 26))
+        .overlay(cardBorder(cornerRadius: 26))
+    }
+
+    private var playbackCard: some View {
+        HStack(spacing: 13) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(theme.accent.opacity(0.14))
+
+                Image(systemName: "repeat")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(theme.accent)
+            }
+            .frame(width: 40, height: 40)
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text("??????????")
+                    .font(Theme.bold(14))
+                    .foregroundStyle(Theme.cream)
+
+                Text("??????????? ????, ???? ?? ?????????. ???????? ? ? ????-??????.")
+                    .font(Theme.medium(11.5))
+                    .foregroundStyle(Theme.muted)
+                    .lineSpacing(2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Spacer(minLength: 6)
+
+            Toggle("", isOn: $player.isAutoRepeat)
+                .labelsHidden()
+                .tint(theme.accent)
+                .accessibilityLabel("?????????? ?????")
         }
         .padding(16)
         .background(cardBackground(cornerRadius: 26))
@@ -313,7 +473,7 @@ struct SettingsView: View {
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
                     .fill(
                         LinearGradient(
-                            colors: [Theme.lime, Theme.limeDeep],
+                            colors: [theme.accent, theme.accentDeep],
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
                         )
@@ -323,7 +483,7 @@ struct SettingsView: View {
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
                     .stroke(Color.white.opacity(0.32), lineWidth: 1)
             )
-            .shadow(color: Theme.lime.opacity(0.22), radius: 20, y: 10)
+            .shadow(color: theme.accent.opacity(0.22), radius: 20, y: 10)
             .opacity(isSyncing ? 0.86 : 1)
         }
         .buttonStyle(SpringPressStyle(scale: 0.975))
@@ -367,10 +527,10 @@ struct SettingsView: View {
             Text(number)
                 .font(Theme.extraBold(10))
                 .tracking(0.6)
-                .foregroundStyle(Theme.lime)
+                .foregroundStyle(theme.accent)
                 .frame(width: 34, height: 26)
-                .background(Capsule().fill(Theme.lime.opacity(0.11)))
-                .overlay(Capsule().stroke(Theme.lime.opacity(0.2), lineWidth: 1))
+                .background(Capsule().fill(theme.accent.opacity(0.11)))
+                .overlay(Capsule().stroke(theme.accent.opacity(0.2), lineWidth: 1))
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
@@ -393,11 +553,11 @@ struct SettingsView: View {
             HStack(alignment: .top, spacing: 12) {
                 ZStack {
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(Theme.orange.opacity(0.12))
+                        .fill(theme.warning.opacity(0.12))
 
                     Image(systemName: "trash")
                         .font(.system(size: 14, weight: .bold))
-                        .foregroundStyle(Theme.orange)
+                        .foregroundStyle(theme.warning)
                 }
                 .frame(width: 40, height: 40)
 
@@ -419,13 +579,13 @@ struct SettingsView: View {
             } label: {
                 Text("Сбросить загруженные звуки")
                     .font(Theme.bold(13))
-                    .foregroundStyle(Theme.orange)
+                    .foregroundStyle(theme.warning)
                     .frame(maxWidth: .infinity)
                     .frame(height: 44)
-                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.orange.opacity(0.10)))
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(theme.warning.opacity(0.10)))
                     .overlay(
                         RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .stroke(Theme.orange.opacity(0.26), lineWidth: 1)
+                            .stroke(theme.warning.opacity(0.26), lineWidth: 1)
                     )
             }
             .buttonStyle(SpringPressStyle(scale: 0.97))
@@ -439,7 +599,7 @@ struct SettingsView: View {
 
     private var footer: some View {
         VStack(spacing: 5) {
-            Text("Burmalda · версия 1.0")
+            Text("Burmalda · версия 1.1")
                 .font(Theme.bold(11))
                 .foregroundStyle(Theme.cream.opacity(0.5))
 
@@ -463,7 +623,7 @@ struct SettingsView: View {
                     LinearGradient(
                         colors: [
                             Color.white.opacity(0.07),
-                            Theme.orange.opacity(0.045),
+                            theme.warning.opacity(0.045),
                             Color.white.opacity(0.02)
                         ],
                         startPoint: .topLeading,

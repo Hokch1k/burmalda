@@ -5,12 +5,24 @@ import Foundation
 final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
     @Published private(set) var currentSound: SoundItem?
     @Published private(set) var isPlaying = false
+    @Published var isAutoRepeat: Bool = UserDefaults.standard.bool(forKey: SoundPlayer.autoRepeatKey) {
+        didSet {
+            guard oldValue != isAutoRepeat else { return }
+            UserDefaults.standard.set(isAutoRepeat, forKey: Self.autoRepeatKey)
+        }
+    }
     @Published private(set) var progress: Double = 0
     @Published private(set) var elapsed: TimeInterval = 0
     @Published private(set) var totalDuration: TimeInterval = 0
 
+    private static let autoRepeatKey = "burmalda.autoRepeat"
+
     private var player: AVAudioPlayer?
+    private var currentURL: URL?
     private var progressTimer: Timer?
+
+    /// ??????? ???? ???????? (??????????? ?????????? ???????????).
+    var isLooping: Bool { isAutoRepeat }
 
     override init() {
         super.init()
@@ -40,9 +52,11 @@ final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
 
             let newPlayer = try AVAudioPlayer(contentsOf: url)
             newPlayer.delegate = self
+            newPlayer.numberOfLoops = isLooping ? -1 : 0
             newPlayer.prepareToPlay()
 
             player = newPlayer
+            currentURL = url
             currentSound = sound
             totalDuration = newPlayer.duration > 0 ? newPlayer.duration : max(sound.duration, 0)
             elapsed = 0
@@ -57,6 +71,7 @@ final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
             }
         } catch {
             player = nil
+            currentURL = nil
             isPlaying = false
             currentSound = nil
             totalDuration = 0
@@ -81,6 +96,8 @@ final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
             let session = AVAudioSession.sharedInstance()
             try session.setCategory(.playback, mode: .default, options: [.duckOthers])
             try session.setActive(true)
+
+            player.numberOfLoops = isLooping ? -1 : 0
 
             if player.currentTime >= player.duration - 0.03 {
                 player.currentTime = 0
@@ -108,6 +125,7 @@ final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
 
             player.stop()
             player.currentTime = 0
+            player.numberOfLoops = isLooping ? -1 : 0
             player.prepareToPlay()
             elapsed = 0
             progress = 0
@@ -122,9 +140,16 @@ final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
         }
     }
 
+    /// Включает или выключает автоповтор текущего звука.
+    func toggleLoop() {
+        isLooping.toggle()
+        player?.numberOfLoops = isLooping ? -1 : 0
+    }
+
     func dismiss() {
         player?.stop()
         player = nil
+        currentURL = nil
         invalidateTimer()
         deactivateSession()
         currentSound = nil
@@ -173,7 +198,14 @@ final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
     func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         DispatchQueue.main.async { [weak self] in
             guard let self, self.player === player else { return }
-            self.finishPlayback()
+
+            if self.isLooping, flag, let sound = self.currentSound, let url = self.currentURL {
+                // numberOfLoops уже равен -1, но перезапуск с нуля страхует от
+                // рассинхрона прогресса на границе трека и освежает мини-плеер.
+                self.play(sound, url: url)
+            } else {
+                self.finishPlayback()
+            }
         }
     }
 

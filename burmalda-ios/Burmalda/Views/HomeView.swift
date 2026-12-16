@@ -15,6 +15,7 @@ struct HomeView: View {
 
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.appTheme) private var theme
 
     private var columns: [GridItem] {
         let minimumWidth: CGFloat = horizontalSizeClass == .regular ? 188 : 152
@@ -71,11 +72,11 @@ struct HomeView: View {
     private var statusColor: Color {
         switch store.syncPhase {
         case .syncing, .failed:
-            return Theme.orange
+            return theme.warning
         case .offline:
             return Theme.muted
         case .success, .idle:
-            return Theme.lime
+            return theme.accent
         }
     }
 
@@ -138,27 +139,13 @@ struct HomeView: View {
     private var header: some View {
         HStack(spacing: 12) {
             HStack(spacing: 11) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(
-                            LinearGradient(
-                                colors: [Theme.lime, Theme.limeDeep],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
-
-                    Text("B")
-                        .font(Theme.displayBold(22))
-                        .foregroundStyle(Theme.ink)
-                        .offset(y: -1)
-                }
-                .frame(width: 42, height: 42)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .stroke(Color.white.opacity(0.25), lineWidth: 1)
-                )
-                .shadow(color: Theme.lime.opacity(0.28), radius: 14, y: 6)
+            Image("BrandLogo")
+                .resizable()
+                .interpolation(.high)
+                .scaledToFit()
+                .frame(width: 46, height: 46)
+                .shadow(color: theme.accent.opacity(0.24), radius: 12, y: 5)
+                .accessibilityHidden(true)
 
                 VStack(alignment: .leading, spacing: 3) {
                     Text("burmalda")
@@ -212,7 +199,7 @@ struct HomeView: View {
                 .minimumScaleFactor(0.8)
                 .foregroundStyle(
                     LinearGradient(
-                        colors: [Theme.lime, Color(hex: "#FFCE4F"), Color(hex: "#FF9E5E")],
+                        colors: theme.titleGradient,
                         startPoint: .leading,
                         endPoint: .trailing
                     )
@@ -233,7 +220,7 @@ struct HomeView: View {
         HStack(spacing: 10) {
             Image(systemName: "magnifyingglass")
                 .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(searchFocused ? Theme.lime : Theme.muted)
+                .foregroundStyle(searchFocused ? theme.accent : Theme.muted)
 
             ZStack(alignment: .leading) {
                 if searchText.isEmpty {
@@ -245,7 +232,7 @@ struct HomeView: View {
                 TextField("", text: $searchText)
                     .font(Theme.medium(15))
                     .foregroundStyle(Theme.cream)
-                    .tint(Theme.lime)
+                    .tint(theme.accent)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled(true)
                     .focused($searchFocused)
@@ -276,12 +263,12 @@ struct HomeView: View {
         .overlay(
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .stroke(
-                    searchFocused ? Theme.lime.opacity(0.55) : Color.white.opacity(0.1),
+                    searchFocused ? theme.accent.opacity(0.55) : Color.white.opacity(0.1),
                     lineWidth: 1
                 )
         )
         .shadow(
-            color: searchFocused ? Theme.lime.opacity(0.12) : Color.black.opacity(0.08),
+            color: searchFocused ? theme.accent.opacity(0.12) : Color.black.opacity(0.08),
             radius: 16,
             y: 6
         )
@@ -327,13 +314,13 @@ struct HomeView: View {
                     Capsule()
                         .fill(
                             LinearGradient(
-                                colors: [Theme.lime, Theme.limeDeep],
+                                colors: theme.accentGradient,
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             )
                         )
                         .matchedGeometryEffect(id: "selectedChip", in: chipNamespace)
-                        .shadow(color: Theme.lime.opacity(0.24), radius: 12, y: 5)
+                        .shadow(color: theme.accent.opacity(0.24), radius: 12, y: 5)
                 } else {
                     Capsule()
                         .fill(Color.white.opacity(0.055))
@@ -350,29 +337,7 @@ struct HomeView: View {
         Button {
             playRandom()
         } label: {
-            ZStack(alignment: .trailing) {
-                HStack(spacing: 12) {
-                    VStack(alignment: .leading, spacing: 5) {
-                        Text("РУЛЕТКА")
-                            .font(Theme.extraBold(10))
-                            .tracking(1.8)
-                            .foregroundStyle(Theme.ink.opacity(0.55))
-
-                        Text("Случайный звук")
-                            .font(Theme.extraBold(21))
-                            .foregroundStyle(Theme.ink)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.8)
-
-                        Text(randomHint)
-                            .font(Theme.medium(12))
-                            .foregroundStyle(Theme.ink.opacity(0.6))
-                            .lineLimit(1)
-                    }
-
-                    Spacer(minLength: 58)
-                }
-
+            HStack(spacing: 14) {
                 ZStack {
                     Circle()
                         .fill(Theme.ink.opacity(0.93))
@@ -383,56 +348,82 @@ struct HomeView: View {
                         .frame(width: 54, height: 54)
 
                     Image(systemName: "dice.fill")
-                        .font(.system(size: 22, weight: .bold))
-                        .foregroundStyle(Theme.lime)
+                        .font(.system(size: 21, weight: .bold))
+                        .foregroundStyle(theme.accent)
                         .rotationEffect(.degrees(diceRotation))
                 }
+                .frame(width: 54, height: 54)
                 .shadow(color: .black.opacity(0.30), radius: 12, y: 6)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("РУЛЕТКА")
+                        .font(Theme.extraBold(10))
+                        .tracking(1.8)
+                        .foregroundStyle(Theme.ink.opacity(0.55))
+
+                    Text("Случайный звук")
+                        .font(Theme.extraBold(19))
+                        .foregroundStyle(Theme.ink)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.72)
+
+                    Text(randomHint)
+                        .font(Theme.medium(12))
+                        .foregroundStyle(Theme.ink.opacity(0.6))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .padding(.horizontal, 18)
+            .padding(.horizontal, 16)
             .padding(.vertical, 15)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                ZStack {
-                    RoundedRectangle(cornerRadius: 26, style: .continuous)
-                        .fill(
-                            LinearGradient(
-                                colors: [Theme.lime, Color(hex: "#FFD35A")],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
-
-                    Circle()
-                        .fill(Color.white.opacity(0.28))
-                        .frame(width: 150, height: 150)
-                        .blur(radius: 26)
-                        .offset(x: 115, y: -52)
-
-                    Circle()
-                        .fill(Theme.orange.opacity(0.26))
-                        .frame(width: 160, height: 160)
-                        .blur(radius: 34)
-                        .offset(x: -135, y: 62)
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: 26, style: .continuous)
-                    .stroke(
-                        LinearGradient(
-                            colors: [Color.white.opacity(0.48), Color.white.opacity(0.08)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        lineWidth: 1
-                    )
-            )
-            .shadow(color: Theme.lime.opacity(0.18), radius: 24, y: 12)
+            .background(rouletteBackground)
+            .overlay(rouletteBorder)
+            .shadow(color: theme.accent.opacity(0.18), radius: 24, y: 12)
+            .contentShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         }
         .buttonStyle(SpringPressStyle(scale: 0.975))
         .accessibilityLabel("Случайный звук")
         .accessibilityHint("Включить случайный звук из коллекции")
+    }
+
+    private var rouletteBackground: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: theme.rouletteGradient,
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+
+            Circle()
+                .fill(Color.white.opacity(0.22))
+                .frame(width: 132, height: 132)
+                .blur(radius: 28)
+                .offset(x: 138, y: -58)
+
+            Circle()
+                .fill(theme.accentHot.opacity(0.22))
+                .frame(width: 140, height: 140)
+                .blur(radius: 34)
+                .offset(x: -140, y: 58)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+    }
+
+    private var rouletteBorder: some View {
+        RoundedRectangle(cornerRadius: 26, style: .continuous)
+            .stroke(
+                LinearGradient(
+                    colors: [Color.white.opacity(0.48), Color.white.opacity(0.08)],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                ),
+                lineWidth: 1
+            )
     }
 
     // MARK: - Сетка звуков
@@ -533,12 +524,12 @@ struct HomeView: View {
                     .frame(width: 72, height: 72)
 
                 Circle()
-                    .stroke(Theme.lime.opacity(0.18), lineWidth: 1)
+                    .stroke(theme.accent.opacity(0.18), lineWidth: 1)
                     .frame(width: 72, height: 72)
 
                 Image(systemName: emptyIcon)
                     .font(.system(size: 25, weight: .semibold))
-                    .foregroundStyle(Theme.lime.opacity(0.92))
+                    .foregroundStyle(theme.accent.opacity(0.92))
             }
 
             Text(emptyTitle)
@@ -566,7 +557,7 @@ struct HomeView: View {
                             Capsule()
                                 .fill(
                                     LinearGradient(
-                                        colors: [Theme.lime, Theme.limeDeep],
+                                        colors: theme.accentGradient,
                                         startPoint: .topLeading,
                                         endPoint: .bottomTrailing
                                     )

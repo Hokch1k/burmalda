@@ -3,6 +3,7 @@ import SwiftUI
 struct RootView: View {
     @EnvironmentObject private var store: SoundStore
     @EnvironmentObject private var player: SoundPlayer
+    @EnvironmentObject private var themeManager: ThemeManager
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var showSettings = false
@@ -21,6 +22,9 @@ struct RootView: View {
         .fullScreenCover(isPresented: $showSettings) {
             SettingsView()
                 .environmentObject(store)
+                .environmentObject(player)
+                .environmentObject(themeManager)
+                .environment(\.appTheme, themeManager.theme)
         }
         .overlay(alignment: .top) {
             if let message = store.toastMessage {

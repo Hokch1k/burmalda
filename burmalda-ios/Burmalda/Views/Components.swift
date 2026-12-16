@@ -48,10 +48,13 @@ struct PulsingDot: View {
 }
 
 struct EqualizerBars: View {
-    var color: Color = Theme.lime
+    var color: Color? = nil
     var barCount: Int = 4
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.appTheme) private var theme
+
+    private var barColor: Color { color ?? theme.accent }
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 24.0, paused: reduceMotion)) { timeline in
@@ -68,7 +71,7 @@ struct EqualizerBars: View {
                         )
 
                     Capsule()
-                        .fill(color)
+                        .fill(barColor)
                         .frame(width: 2.7, height: height)
                 }
             }
@@ -80,11 +83,13 @@ struct EqualizerBars: View {
 struct ToastView: View {
     let text: String
 
+    @Environment(\.appTheme) private var theme
+
     var body: some View {
         HStack(spacing: 9) {
             Image(systemName: "sparkles")
                 .font(.system(size: 12, weight: .bold))
-                .foregroundStyle(Theme.lime)
+                .foregroundStyle(theme.accent)
 
             Text(text)
                 .font(Theme.semibold(13))
@@ -98,7 +103,7 @@ struct ToastView: View {
             Capsule()
                 .fill(.ultraThinMaterial)
                 .overlay(Capsule().fill(Theme.ink.opacity(0.74)))
-                .overlay(Capsule().stroke(Theme.lime.opacity(0.3), lineWidth: 1))
+                .overlay(Capsule().stroke(theme.accent.opacity(0.3), lineWidth: 1))
         )
         .shadow(color: .black.opacity(0.36), radius: 20, y: 10)
     }

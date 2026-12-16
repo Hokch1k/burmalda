@@ -1,17 +1,12 @@
 import Foundation
 import SwiftUI
 
+/// Нейтральные цвета и типографика. Акцентные цвета живут в `AppTheme`.
 enum Theme {
     static let ink = Color(hex: "#09060F")
     static let inkElevated = Color(hex: "#140C20")
     static let cream = Color(hex: "#FFF7E8")
     static let muted = Color(hex: "#A89FB5")
-    static let lime = Color(hex: "#D9FF63")
-    static let limeDeep = Color(hex: "#B6EE38")
-    static let orange = Color(hex: "#FF8A3D")
-    static let pink = Color(hex: "#FF3D8B")
-    static let violet = Color(hex: "#8B5CF6")
-    static let cyan = Color(hex: "#42E8E0")
 
     static func display(_ size: CGFloat) -> Font {
         .custom("Unbounded-ExtraBold", size: size)

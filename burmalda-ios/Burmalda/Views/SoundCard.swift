@@ -8,6 +8,8 @@ struct SoundCard: View {
     let onPlay: () -> Void
     let onFavorite: () -> Void
 
+    @Environment(\.appTheme) private var theme
+
     private var colorA: Color { Color(hex: sound.firstColorHex) }
     private var colorB: Color { Color(hex: sound.secondColorHex) }
 
@@ -58,7 +60,7 @@ struct SoundCard: View {
             Button(action: onFavorite) {
                 Image(systemName: isFavorite ? "heart.fill" : "heart")
                     .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(isFavorite ? Theme.pink : Theme.cream.opacity(0.6))
+                    .foregroundStyle(isFavorite ? theme.pink : Theme.cream.opacity(0.6))
                     .frame(width: 32, height: 32)
                     .background(Circle().fill(Color.black.opacity(0.20)))
                     .overlay(
@@ -68,7 +70,7 @@ struct SoundCard: View {
                         )
                     )
                     .shadow(
-                        color: isFavorite ? Theme.pink.opacity(0.35) : .clear,
+                        color: isFavorite ? theme.pink.opacity(0.35) : .clear,
                         radius: 8
                     )
             }
@@ -111,18 +113,18 @@ struct SoundCard: View {
         if isCurrent {
             HStack(spacing: 5) {
                 if isPlaying {
-                    EqualizerBars(color: Theme.lime, barCount: 4)
+                    EqualizerBars(barCount: 4)
                 } else {
                     Image(systemName: "pause.fill")
                         .font(.system(size: 9, weight: .bold))
-                        .foregroundStyle(Theme.lime)
+                        .foregroundStyle(theme.accent)
                         .frame(width: 16, height: 12)
                 }
 
                 Text(isPlaying ? "ИГРАЕТ" : "ПАУЗА")
                     .font(Theme.extraBold(8.5))
                     .tracking(0.9)
-                    .foregroundStyle(Theme.lime)
+                    .foregroundStyle(theme.accent)
 
                 Spacer(minLength: 0)
 
@@ -185,7 +187,7 @@ struct SoundCard: View {
                 LinearGradient(
                     colors: [
                         Color.white.opacity(isCurrent ? 0.5 : 0.16),
-                        colorA.opacity(isCurrent ? 0.62 : 0.12),
+                        theme.accent.opacity(isCurrent ? 0.62 : 0.12),
                         Color.white.opacity(0.04)
                     ],
                     startPoint: .topLeading,
