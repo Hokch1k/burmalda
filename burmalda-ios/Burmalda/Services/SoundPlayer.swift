@@ -142,8 +142,8 @@ final class SoundPlayer: NSObject, ObservableObject, AVAudioPlayerDelegate {
 
     /// Включает или выключает автоповтор текущего звука.
     func toggleLoop() {
-        isLooping.toggle()
-        player?.numberOfLoops = isLooping ? -1 : 0
+        isAutoRepeat.toggle()
+        player?.numberOfLoops = isAutoRepeat ? -1 : 0
     }
 
     func dismiss() {
